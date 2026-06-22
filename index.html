@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
+.background-dots { position:fixed; top:0; right:0; width:60%; opacity:0.15; pointer-events:none; z-index:0; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
+.rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
+.rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block h1 { font-size:4rem; line-height:1.12; margin:0 0 var(--space-sm); }
+.rise-block h2 { font-size:2.8rem; margin:0 0 var(--space-sm); line-height:1.25; }
+.rise-block h3 { font-size:2rem; margin:0 0 1rem; line-height:1.35; }
+.rise-block h4 { font-size:1.8rem; margin:0 0 .6rem; line-height:1.35; }
+.rise-block p { margin:0 0 var(--space-sm); }
+.rise-block ul { margin:0 0 var(--space-sm); padding-left:2.4rem; }
+.rise-block li { margin:.6rem 0; }
+.cover-screen { position:fixed; inset:0; background:#fff; z-index:5000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; transition:opacity .35s ease, visibility .35s ease; }
+.cover-screen.hidden { opacity:0; visibility:hidden; }
+.cover-title { font-size:3.6rem; line-height:1.15; font-weight:750; margin-bottom:3rem; max-width:78rem; }
+.cover-btn { padding:1.2rem 2.4rem; font-size:1.8rem; border-radius:.6rem; border:0; background:var(--blue); color:#fff; cursor:pointer; font-weight:700; transition:background .2s ease; }
+.cover-btn:hover { background:#0066d1; }
+.hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
+.callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
+.circle-list li { display:flex; align-items:center; margin:0; }
+.circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(28rem,.8fr); gap:3rem; align-items:start; }
+.panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
+.panel.green { border-left:.5rem solid var(--green); }
+.grid-2, .grid-3, .grid-4 { display:grid; gap:1.8rem; margin-top:2rem; }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.mini-card h3, .mini-card h4 { color:#0d3155; }
+.reveal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(23rem,1fr)); gap:1.6rem; margin-top:2rem; }
+.reveal-card { border:1px solid var(--line); border-radius:.8rem; background:#fff; overflow:hidden; }
+.reveal-btn { width:100%; border:0; background:#eef6ff; color:#10243a; padding:1.6rem; font-size:1.8rem; font-weight:700; text-align:left; cursor:pointer; }
+.reveal-content { display:none; padding:1.8rem; }
+.reveal-card.open .reveal-content { display:block; }
+.accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
+.accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
+.accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
+.accordion-content { display:none; padding:1.8rem; background:#fff; }
+.accordion-item.open .accordion-content { display:block; }
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+.tab-btn { padding:.9rem 1.5rem; border-radius:.7rem; border:1px solid #cbd7e5; background:#fff; cursor:pointer; font-size:1.6rem; font-weight:650; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
+.tab-content { display:none; margin-top:1.8rem; }
+.tab-content.active { display:block; }
+.card-sequence { position:relative; margin:3rem auto; width:100%; max-width:82rem; }
+.card-sequence::before { content:""; position:absolute; left:2rem; top:0; width:2px; height:100%; background:#d9e1ea; z-index:0; }
+.sequence-card { position:relative; background:#fff; border-radius:.8rem; padding:2.2rem 2.6rem; margin:2.4rem 0 2.4rem 4rem; box-shadow:0 4px 18px rgba(0,0,0,.07); border-left:.4rem solid var(--green); z-index:2; }
+.sequence-date { color:var(--green); font-weight:800; font-size:1.6rem; margin-bottom:.6rem; }
+.choice-block { display:grid; grid-template-columns:28rem 1fr; gap:2rem; align-items:start; }
+.choice-menu { display:grid; gap:1rem; }
+.choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
+.choice-btn.active { border-color:var(--blue); background:#eaf4ff; }
+.choice-panel { display:none; }
+.choice-panel.active { display:block; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
+.comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
+.comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.section-divider { text-align:center; background:#fff; border-top:.6rem solid var(--green); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.section-divider h2 { margin-bottom:0; }
+@media (max-width:850px) {
+  .rise-shell__header { align-items:flex-start; flex-direction:column; }
+  .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison { grid-template-columns:1fr; }
+  .rise-block { padding:3rem 2rem; margin-block:4rem; }
+  .rise-page { padding:0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<svg class="background-dots" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</div>
+</header>
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block hero">
+  <h1>Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</h1>
+  <h2>Lecture Overview</h2>
+  <p>Pain management, procedural sedation, and renal emergencies are encountered daily in emergency medicine and often intersect during the care of critically ill patients. Emergency clinicians must balance effective analgesia and sedation with patient safety while simultaneously recognizing metabolic and electrolyte abnormalities that may rapidly progress to cardiovascular collapse.</p>
+  <div class="callout">This lecture focuses on evidence-based pain management, procedural sedation, local and regional anesthesia, acute kidney injury, rhabdomyolysis, end-stage renal disease, hyperkalemia, and continuous reassessment during emergency stabilization. Students will examine how physiologic deterioration can occur during sedation and metabolic emergencies and apply emergency medicine principles to prevent, recognize, and manage life-threatening complications.</div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Acute Pain Management</h2>
+  <div class="split">
+    <div>
+      <h3>Key Concepts</h3>
+      <p>Pain management is a fundamental component of emergency medicine care and stabilization. Untreated pain contributes to sympathetic activation, increased myocardial oxygen demand, anxiety, agitation, and impaired patient cooperation.</p>
+      <p>Effective pain management requires:</p>
+      <ul>
+        <li>Rapid pain assessment</li>
+        <li>Selection of appropriate analgesic therapy</li>
+        <li>Reassessment following intervention</li>
+        <li>Monitoring for adverse effects</li>
+        <li>Patient-centered decision making</li>
+      </ul>
+    </div>
+    <div class="panel green">
+      <h3>Clinical Pearl</h3>
+      <p>Pain should be treated as a physiologic problem, not simply a symptom.</p>
+    </div>
+  </div>
+  <h3>Analgesic Categories</h3>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Nonopioid Analgesics</h3>
+      <ul>
+        <li>Acetaminophen</li>
+        <li>NSAIDs</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Opioid Analgesics</h3>
+      <ul>
+        <li>Morphine</li>
+        <li>Fentanyl</li>
+        <li>Hydromorphone</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Pain Management Priorities</h3>
+  <div class="grid-3">
+    <div class="mini-card"><p>Rapid pain assessment</p></div>
+    <div class="mini-card"><p>Multimodal analgesia when appropriate</p></div>
+    <div class="mini-card"><p>Frequent reassessment</p></div>
+    <div class="mini-card"><p>Monitoring for respiratory depression</p></div>
+    <div class="mini-card"><p>Avoidance of undertreatment</p></div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Local and Regional Anesthesia</h2>
+  <h3>Key Concepts</h3>
+  <p>Local and regional anesthesia techniques improve patient comfort and procedural success while minimizing systemic medication exposure.</p>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-applications">Common Applications</button>
+      <button class="choice-btn" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-last">Local Anesthetic Systemic Toxicity (LAST)</button>
+      <button class="choice-btn" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-risks">Additional Risks</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="anesthesia-applications" data-choice-group="anesthesia">
+        <ul>
+          <li>Laceration repair</li>
+          <li>Fracture reduction</li>
+          <li>Abscess drainage</li>
+          <li>Procedural analgesia</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="anesthesia-last" data-choice-group="anesthesia">
+        <h3>Potential Complications</h3>
+        <p>Potential findings include:</p>
+        <ul>
+          <li>Circumoral numbness</li>
+          <li>Altered mental status</li>
+          <li>Seizures</li>
+          <li>Dysrhythmias</li>
+          <li>Cardiovascular collapse</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="anesthesia-risks" data-choice-group="anesthesia">
+        <ul>
+          <li>Nerve injury</li>
+          <li>Intravascular injection</li>
+          <li>Incomplete anesthesia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Unexpected neurologic changes following local anesthetic administration should raise concern for LAST.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Procedural Sedation in Adults</h2>
+  <h3>Key Concepts</h3>
+  <p>Procedural sedation allows painful procedures to be performed safely while minimizing patient discomfort and anxiety.</p>
+  <p>Sedation exists on a continuum from minimal sedation to general anesthesia. Patients may rapidly progress to deeper levels than intended.</p>
+  <h3>Sedation Levels</h3>
+  <div class="card-sequence">
+    <div class="sequence-card"><div class="sequence-date">Minimal sedation</div></div>
+    <div class="sequence-card"><div class="sequence-date">Moderate sedation</div></div>
+    <div class="sequence-card"><div class="sequence-date">Deep sedation</div></div>
+    <div class="sequence-card"><div class="sequence-date">General anesthesia</div></div>
+  </div>
+  <h3>Sedation Priorities</h3>
+  <div class="grid-3">
+    <div class="mini-card"><p>Airway preparedness</p></div>
+    <div class="mini-card"><p>Continuous monitoring</p></div>
+    <div class="mini-card"><p>Oxygenation assessment</p></div>
+    <div class="mini-card"><p>Ventilation assessment</p></div>
+    <div class="mini-card"><p>Capnography when indicated</p></div>
+    <div class="mini-card"><p>Post-procedure reassessment</p></div>
+  </div>
+  <h3>Common Sedation Risks</h3>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="adult-sedation" data-target="adult-respiratory">Respiratory Risks</button>
+    <button class="tab-btn" type="button" data-group="adult-sedation" data-target="adult-hemodynamic">Hemodynamic Risks</button>
+  </div>
+  <div class="tab-content active" data-group="adult-sedation" id="adult-respiratory">
+    <div class="panel">
+      <ul>
+        <li>Hypoventilation</li>
+        <li>Airway obstruction</li>
+        <li>Hypoxia</li>
+        <li>Apnea</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="adult-sedation" id="adult-hemodynamic">
+    <div class="panel">
+      <ul>
+        <li>Hypotension</li>
+        <li>Bradycardia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Airway complications remain the most immediate life-threatening risk during procedural sedation.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Pediatric Procedural Sedation</h2>
+  <div class="split">
+    <div>
+      <h3>Key Concepts</h3>
+      <p>Children are at increased risk for rapid oxygen desaturation and airway compromise due to age-specific anatomy and physiology.</p>
+      <div class="callout">
+        <h3>Clinical Pearl</h3>
+        <p>Children may deteriorate rapidly during sedation-related airway compromise and require immediate intervention.</p>
+      </div>
+    </div>
+    <div class="panel green">
+      <h3>Pediatric Sedation Considerations</h3>
+      <ul>
+        <li>Weight-based medication dosing</li>
+        <li>Smaller airway diameter</li>
+        <li>Increased airway resistance</li>
+        <li>Rapid oxygen desaturation</li>
+        <li>Increased sensitivity to sedative medications</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Monitoring Priorities</h3>
+  <div class="grid-3">
+    <div class="mini-card"><p>Continuous pulse oximetry</p></div>
+    <div class="mini-card"><p>Respiratory reassessment</p></div>
+    <div class="mini-card"><p>Ventilation monitoring</p></div>
+    <div class="mini-card"><p>Airway reassessment</p></div>
+    <div class="mini-card"><p>Hemodynamic monitoring</p></div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Acute Kidney Injury</h2>
+  <h3>Key Concepts</h3>
+  <p>Acute kidney injury is associated with significant morbidity and mortality in emergency medicine.</p>
+  <p>The emergency clinician must rapidly determine whether the patient is experiencing life-threatening metabolic or electrolyte instability.</p>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Common Causes</h3>
+      <ul>
+        <li>Hypoperfusion</li>
+        <li>Sepsis</li>
+        <li>Nephrotoxic medications</li>
+        <li>Obstructive pathology</li>
+        <li>Rhabdomyolysis</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Emergency Findings</h3>
+      <ul>
+        <li>Oliguria</li>
+        <li>Hyperkalemia</li>
+        <li>Volume overload</li>
+        <li>Metabolic acidosis</li>
+        <li>Altered mental status</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>The most dangerous complication of AKI is often the metabolic instability that accompanies it.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Rhabdomyolysis</h2>
+  <h3>Key Concepts</h3>
+  <p>Rhabdomyolysis results from skeletal muscle breakdown with release of intracellular contents into circulation.</p>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">Clinical Findings</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Muscle pain</li>
+          <li>Weakness</li>
+          <li>Dark urine</li>
+          <li>Elevated creatine kinase</li>
+          <li>Electrolyte abnormalities</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Major Complications</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Acute kidney injury</li>
+          <li>Hyperkalemia</li>
+          <li>Dysrhythmias</li>
+          <li>Metabolic acidosis</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Stabilization Priorities</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Aggressive fluid resuscitation when appropriate</li>
+          <li>Electrolyte monitoring</li>
+          <li>Renal protection strategies</li>
+          <li>Cardiac monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>The ECG may become abnormal before laboratory abnormalities are fully available.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>End-Stage Renal Disease Emergencies</h2>
+  <h3>Key Concepts</h3>
+  <p>Patients with ESRD frequently present with electrolyte abnormalities, volume overload, metabolic acidosis, and cardiovascular instability.</p>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="esrd" data-choice-target="esrd-presentations">Common Presentations</button>
+      <button class="choice-btn" type="button" data-choice-group="esrd" data-choice-target="esrd-priorities">Emergency Priorities</button>
+      <button class="choice-btn" type="button" data-choice-group="esrd" data-choice-target="esrd-aeiou">Dialysis Indications (AEIOU)</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="esrd-presentations" data-choice-group="esrd">
+        <ul>
+          <li>Hyperkalemia</li>
+          <li>Pulmonary edema</li>
+          <li>Severe acidosis</li>
+          <li>Uremic encephalopathy</li>
+          <li>Volume overload</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="esrd-priorities" data-choice-group="esrd">
+        <ul>
+          <li>ECG monitoring</li>
+          <li>Electrolyte stabilization</li>
+          <li>Airway reassessment</li>
+          <li>Respiratory reassessment</li>
+          <li>Dialysis consultation</li>
+          <li>Hemodynamic monitoring</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="esrd-aeiou" data-choice-group="esrd">
+        <ul class="circle-list">
+          <li><div class="circle-num">A</div><span>A – Acidosis</span></li>
+          <li><div class="circle-num">E</div><span>E – Electrolyte abnormalities</span></li>
+          <li><div class="circle-num">I</div><span>I – Intoxications</span></li>
+          <li><div class="circle-num">O</div><span>O – Overload</span></li>
+          <li><div class="circle-num">U</div><span>U – Uremia</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>The need for dialysis is determined by physiology, not by creatinine alone.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Hyperkalemia and Cardiac Instability</h2>
+  <h3>Key Concepts</h3>
+  <p>Hyperkalemia is among the most dangerous electrolyte abnormalities encountered in emergency medicine because of its effects on cardiac conduction.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>ECG Findings</h3>
+      <ul>
+        <li>Peaked T waves</li>
+        <li>PR prolongation</li>
+        <li>Wide QRS complexes</li>
+        <li>Bradycardia</li>
+        <li>Ventricular dysrhythmias</li>
+      </ul>
+    </div>
+    <div class="panel green">
+      <h3>Clinical Pearl</h3>
+      <p>Treat the ECG, not just the potassium level.</p>
+    </div>
+  </div>
+  <h3>Emergency Treatment Priorities</h3>
+  <div class="reveal-grid">
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">Cardiac Membrane Stabilization</button>
+      <div class="reveal-content">
+        <ul>
+          <li>Intravenous calcium</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">Intracellular Potassium Shifting</button>
+      <div class="reveal-content">
+        <ul>
+          <li>Insulin and glucose</li>
+          <li>Beta agonists</li>
+          <li>Sodium bicarbonate when indicated</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">Potassium Elimination</button>
+      <div class="reveal-content">
+        <ul>
+          <li>Dialysis</li>
+          <li>Potassium-binding therapies</li>
+          <li>Diuresis when appropriate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Clinical Reassessment</h2>
+  <h3>Importance of Reassessment</h3>
+  <p>Patients undergoing procedural sedation or experiencing renal and metabolic emergencies require continuous reassessment because physiologic deterioration may occur rapidly despite initial stabilization.</p>
+  <h3>Reassessment Priorities</h3>
+  <div class="grid-4">
+    <div class="mini-card"><p>Airway patency</p></div>
+    <div class="mini-card"><p>Oxygenation and ventilation</p></div>
+    <div class="mini-card"><p>Mental status</p></div>
+    <div class="mini-card"><p>Hemodynamics</p></div>
+    <div class="mini-card"><p>Electrolyte abnormalities</p></div>
+    <div class="mini-card"><p>ECG changes</p></div>
+    <div class="mini-card"><p>Response to interventions</p></div>
+  </div>
+  <div class="callout">
+    <h3>Key Principle</h3>
+    <p>Many patients initially appear stable before rapidly deteriorating. Continuous reassessment is essential to successful emergency medicine practice.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Key Takeaways</h2>
+  <p>Students should understand:</p>
+  <ul class="circle-list">
+    <li><div class="circle-num">1</div><span>Multimodal pain management</span></li>
+    <li><div class="circle-num">2</div><span>Sedation continuum</span></li>
+    <li><div class="circle-num">3</div><span>Sedation-related airway emergencies</span></li>
+    <li><div class="circle-num">4</div><span>Local anesthetic systemic toxicity (LAST)</span></li>
+    <li><div class="circle-num">5</div><span>Acute kidney injury</span></li>
+    <li><div class="circle-num">6</div><span>Rhabdomyolysis</span></li>
+    <li><div class="circle-num">7</div><span>ESRD emergencies</span></li>
+    <li><div class="circle-num">8</div><span>Hyperkalemia management</span></li>
+    <li><div class="circle-num">9</div><span>Dialysis indications (AEIOU)</span></li>
+    <li><div class="circle-num">10</div><span>Continuous reassessment during metabolic and sedation-related emergencies</span></li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.getElementById('coverBegin').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.reveal-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  const block = btn.closest('.rise-block') || document;
+  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+
+document.querySelectorAll('.choice-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.dataset.choiceGroup;
+    const targetId = button.dataset.choiceTarget;
+    const block = button.closest('.choice-block');
+    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const target = block.querySelector('#' + targetId);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
