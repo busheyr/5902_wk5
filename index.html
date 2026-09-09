@@ -1,10 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</title>
-<style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sedation, Pain, and Renal Emergencies</title><style>
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
@@ -12,9 +6,10 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
 .rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
 .rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__meta { font-size:1.5rem; color:#555; white-space:nowrap; }
 .rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
 .rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
-:root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
+:root { --space-xs:1.4rem; --space-sm:2.2rem; --space-md:3.4rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --ink:#111; --muted:#60656f; --soft:#f5f8fb; --line:#dde4ee; }
 .rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
 .rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
 .rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
@@ -32,13 +27,15 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .cover-btn:hover { background:#0066d1; }
 .hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
 .callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.callout2 { text-align:center; font-size:2.3rem; line-height:1.6; color:#1a1a1a; max-width:76rem; margin:3.6rem auto; padding:2rem 1rem; position:relative; }
+.callout2::before { content:""; width:6rem; height:.3rem; background:var(--green); border-radius:1rem; display:block; margin:0 auto 2rem; }
 .circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
 .circle-list li { display:flex; align-items:center; margin:0; }
 .circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
 .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(28rem,.8fr); gap:3rem; align-items:start; }
 .panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
 .panel.green { border-left:.5rem solid var(--green); }
-.grid-2, .grid-3, .grid-4 { display:grid; gap:1.8rem; margin-top:2rem; }
+.grid-3, .grid-4, .grid-2 { display:grid; gap:1.8rem; margin-top:2rem; }
 .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -72,485 +69,25 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
 .comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
 .comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.quote-line { border-block:1px solid var(--line); padding:2.4rem 0; font-weight:700; color:#1b2d40; }
 .section-divider { text-align:center; background:#fff; border-top:.6rem solid var(--green); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
 .section-divider h2 { margin-bottom:0; }
+.continue-wrap { width:100%; margin:3rem 0; }
+.continue-btn { width:100%; border:0; border-radius:.8rem; background:#006649; color:#fff; min-height:6.4rem; font-size:1.9rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 .4rem 1.6rem rgba(0,102,73,.18); transition:background .2s ease, transform .2s ease; }
+.continue-btn:hover { background:#00563e; transform:translateY(-1px); }
+.continue-btn:focus-visible { outline:.3rem solid #7dbaff; outline-offset:.3rem; }
+.template-note { color:var(--muted); font-size:1.6rem; }
+.code-note { display:block; margin-top:1rem; padding:1.4rem 1.6rem; border:1px dashed #cbd7e5; border-radius:.8rem; background:#fbfdff; color:#425466; font-size:1.55rem; }
 @media (max-width:850px) {
   .rise-shell__header { align-items:flex-start; flex-direction:column; }
   .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison { grid-template-columns:1fr; }
   .rise-block { padding:3rem 2rem; margin-block:4rem; }
   .rise-page { padding:0 1.8rem; }
 }
-</style>
-</head>
-<body>
-<svg class="background-dots" viewBox="0 0 800 600">
-  <defs>
-    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
-    </pattern>
-  </defs>
-  <rect width="800" height="600" fill="url(#dots1)" />
-</svg>
 
-<div class="cover-screen" id="cover">
-  <div class="cover-title">Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</div>
-  <button class="cover-btn" id="coverBegin">Begin</button>
-</div>
-
-<div class="rise-shell">
-<header class="rise-shell__header">
-  <div class="rise-shell__title">Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</div>
-</header>
-<main class="rise-shell__body">
-<div class="rise-page">
-
-<section class="rise-block hero">
-  <h1>Sedation, Analgesia, and Renal Emergencies in Emergency Medicine</h1>
-  <h2>Lecture Overview</h2>
-  <p>Pain management, procedural sedation, and renal emergencies are encountered daily in emergency medicine and often intersect during the care of critically ill patients. Emergency clinicians must balance effective analgesia and sedation with patient safety while simultaneously recognizing metabolic and electrolyte abnormalities that may rapidly progress to cardiovascular collapse.</p>
-  <div class="callout">This lecture focuses on evidence-based pain management, procedural sedation, local and regional anesthesia, acute kidney injury, rhabdomyolysis, end-stage renal disease, hyperkalemia, and continuous reassessment during emergency stabilization. Students will examine how physiologic deterioration can occur during sedation and metabolic emergencies and apply emergency medicine principles to prevent, recognize, and manage life-threatening complications.</div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Acute Pain Management</h2>
-  <div class="split">
-    <div>
-      <h3>Key Concepts</h3>
-      <p>Pain management is a fundamental component of emergency medicine care and stabilization. Untreated pain contributes to sympathetic activation, increased myocardial oxygen demand, anxiety, agitation, and impaired patient cooperation.</p>
-      <p>Effective pain management requires:</p>
-      <ul>
-        <li>Rapid pain assessment</li>
-        <li>Selection of appropriate analgesic therapy</li>
-        <li>Reassessment following intervention</li>
-        <li>Monitoring for adverse effects</li>
-        <li>Patient-centered decision making</li>
-      </ul>
-    </div>
-    <div class="panel green">
-      <h3>Clinical Pearl</h3>
-      <p>Pain should be treated as a physiologic problem, not simply a symptom.</p>
-    </div>
-  </div>
-  <h3>Analgesic Categories</h3>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Nonopioid Analgesics</h3>
-      <ul>
-        <li>Acetaminophen</li>
-        <li>NSAIDs</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Opioid Analgesics</h3>
-      <ul>
-        <li>Morphine</li>
-        <li>Fentanyl</li>
-        <li>Hydromorphone</li>
-      </ul>
-    </div>
-  </div>
-  <h3>Pain Management Priorities</h3>
-  <div class="grid-3">
-    <div class="mini-card"><p>Rapid pain assessment</p></div>
-    <div class="mini-card"><p>Multimodal analgesia when appropriate</p></div>
-    <div class="mini-card"><p>Frequent reassessment</p></div>
-    <div class="mini-card"><p>Monitoring for respiratory depression</p></div>
-    <div class="mini-card"><p>Avoidance of undertreatment</p></div>
-  </div>
-</section>
-
-<section class="rise-block tint">
-  <h2>Local and Regional Anesthesia</h2>
-  <h3>Key Concepts</h3>
-  <p>Local and regional anesthesia techniques improve patient comfort and procedural success while minimizing systemic medication exposure.</p>
-  <div class="choice-block">
-    <div class="choice-menu">
-      <button class="choice-btn active" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-applications">Common Applications</button>
-      <button class="choice-btn" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-last">Local Anesthetic Systemic Toxicity (LAST)</button>
-      <button class="choice-btn" type="button" data-choice-group="anesthesia" data-choice-target="anesthesia-risks">Additional Risks</button>
-    </div>
-    <div>
-      <div class="choice-panel active panel" id="anesthesia-applications" data-choice-group="anesthesia">
-        <ul>
-          <li>Laceration repair</li>
-          <li>Fracture reduction</li>
-          <li>Abscess drainage</li>
-          <li>Procedural analgesia</li>
-        </ul>
-      </div>
-      <div class="choice-panel panel" id="anesthesia-last" data-choice-group="anesthesia">
-        <h3>Potential Complications</h3>
-        <p>Potential findings include:</p>
-        <ul>
-          <li>Circumoral numbness</li>
-          <li>Altered mental status</li>
-          <li>Seizures</li>
-          <li>Dysrhythmias</li>
-          <li>Cardiovascular collapse</li>
-        </ul>
-      </div>
-      <div class="choice-panel panel" id="anesthesia-risks" data-choice-group="anesthesia">
-        <ul>
-          <li>Nerve injury</li>
-          <li>Intravascular injection</li>
-          <li>Incomplete anesthesia</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>Unexpected neurologic changes following local anesthetic administration should raise concern for LAST.</p>
-  </div>
-</section>
-
-<section class="rise-block">
-  <h2>Procedural Sedation in Adults</h2>
-  <h3>Key Concepts</h3>
-  <p>Procedural sedation allows painful procedures to be performed safely while minimizing patient discomfort and anxiety.</p>
-  <p>Sedation exists on a continuum from minimal sedation to general anesthesia. Patients may rapidly progress to deeper levels than intended.</p>
-  <h3>Sedation Levels</h3>
-  <div class="card-sequence">
-    <div class="sequence-card"><div class="sequence-date">Minimal sedation</div></div>
-    <div class="sequence-card"><div class="sequence-date">Moderate sedation</div></div>
-    <div class="sequence-card"><div class="sequence-date">Deep sedation</div></div>
-    <div class="sequence-card"><div class="sequence-date">General anesthesia</div></div>
-  </div>
-  <h3>Sedation Priorities</h3>
-  <div class="grid-3">
-    <div class="mini-card"><p>Airway preparedness</p></div>
-    <div class="mini-card"><p>Continuous monitoring</p></div>
-    <div class="mini-card"><p>Oxygenation assessment</p></div>
-    <div class="mini-card"><p>Ventilation assessment</p></div>
-    <div class="mini-card"><p>Capnography when indicated</p></div>
-    <div class="mini-card"><p>Post-procedure reassessment</p></div>
-  </div>
-  <h3>Common Sedation Risks</h3>
-  <div class="rise-tabs">
-    <button class="tab-btn active" type="button" data-group="adult-sedation" data-target="adult-respiratory">Respiratory Risks</button>
-    <button class="tab-btn" type="button" data-group="adult-sedation" data-target="adult-hemodynamic">Hemodynamic Risks</button>
-  </div>
-  <div class="tab-content active" data-group="adult-sedation" id="adult-respiratory">
-    <div class="panel">
-      <ul>
-        <li>Hypoventilation</li>
-        <li>Airway obstruction</li>
-        <li>Hypoxia</li>
-        <li>Apnea</li>
-      </ul>
-    </div>
-  </div>
-  <div class="tab-content" data-group="adult-sedation" id="adult-hemodynamic">
-    <div class="panel">
-      <ul>
-        <li>Hypotension</li>
-        <li>Bradycardia</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>Airway complications remain the most immediate life-threatening risk during procedural sedation.</p>
-  </div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Pediatric Procedural Sedation</h2>
-  <div class="split">
-    <div>
-      <h3>Key Concepts</h3>
-      <p>Children are at increased risk for rapid oxygen desaturation and airway compromise due to age-specific anatomy and physiology.</p>
-      <div class="callout">
-        <h3>Clinical Pearl</h3>
-        <p>Children may deteriorate rapidly during sedation-related airway compromise and require immediate intervention.</p>
-      </div>
-    </div>
-    <div class="panel green">
-      <h3>Pediatric Sedation Considerations</h3>
-      <ul>
-        <li>Weight-based medication dosing</li>
-        <li>Smaller airway diameter</li>
-        <li>Increased airway resistance</li>
-        <li>Rapid oxygen desaturation</li>
-        <li>Increased sensitivity to sedative medications</li>
-      </ul>
-    </div>
-  </div>
-  <h3>Monitoring Priorities</h3>
-  <div class="grid-3">
-    <div class="mini-card"><p>Continuous pulse oximetry</p></div>
-    <div class="mini-card"><p>Respiratory reassessment</p></div>
-    <div class="mini-card"><p>Ventilation monitoring</p></div>
-    <div class="mini-card"><p>Airway reassessment</p></div>
-    <div class="mini-card"><p>Hemodynamic monitoring</p></div>
-  </div>
-</section>
-
-<section class="rise-block tint">
-  <h2>Acute Kidney Injury</h2>
-  <h3>Key Concepts</h3>
-  <p>Acute kidney injury is associated with significant morbidity and mortality in emergency medicine.</p>
-  <p>The emergency clinician must rapidly determine whether the patient is experiencing life-threatening metabolic or electrolyte instability.</p>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Common Causes</h3>
-      <ul>
-        <li>Hypoperfusion</li>
-        <li>Sepsis</li>
-        <li>Nephrotoxic medications</li>
-        <li>Obstructive pathology</li>
-        <li>Rhabdomyolysis</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Emergency Findings</h3>
-      <ul>
-        <li>Oliguria</li>
-        <li>Hyperkalemia</li>
-        <li>Volume overload</li>
-        <li>Metabolic acidosis</li>
-        <li>Altered mental status</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>The most dangerous complication of AKI is often the metabolic instability that accompanies it.</p>
-  </div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Rhabdomyolysis</h2>
-  <h3>Key Concepts</h3>
-  <p>Rhabdomyolysis results from skeletal muscle breakdown with release of intracellular contents into circulation.</p>
-  <div class="accordion">
-    <div class="accordion-item">
-      <div class="accordion-header">Clinical Findings</div>
-      <div class="accordion-content">
-        <ul>
-          <li>Muscle pain</li>
-          <li>Weakness</li>
-          <li>Dark urine</li>
-          <li>Elevated creatine kinase</li>
-          <li>Electrolyte abnormalities</li>
-        </ul>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header">Major Complications</div>
-      <div class="accordion-content">
-        <ul>
-          <li>Acute kidney injury</li>
-          <li>Hyperkalemia</li>
-          <li>Dysrhythmias</li>
-          <li>Metabolic acidosis</li>
-        </ul>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header">Stabilization Priorities</div>
-      <div class="accordion-content">
-        <ul>
-          <li>Aggressive fluid resuscitation when appropriate</li>
-          <li>Electrolyte monitoring</li>
-          <li>Renal protection strategies</li>
-          <li>Cardiac monitoring</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>The ECG may become abnormal before laboratory abnormalities are fully available.</p>
-  </div>
-</section>
-
-<section class="rise-block">
-  <h2>End-Stage Renal Disease Emergencies</h2>
-  <h3>Key Concepts</h3>
-  <p>Patients with ESRD frequently present with electrolyte abnormalities, volume overload, metabolic acidosis, and cardiovascular instability.</p>
-  <div class="choice-block">
-    <div class="choice-menu">
-      <button class="choice-btn active" type="button" data-choice-group="esrd" data-choice-target="esrd-presentations">Common Presentations</button>
-      <button class="choice-btn" type="button" data-choice-group="esrd" data-choice-target="esrd-priorities">Emergency Priorities</button>
-      <button class="choice-btn" type="button" data-choice-group="esrd" data-choice-target="esrd-aeiou">Dialysis Indications (AEIOU)</button>
-    </div>
-    <div>
-      <div class="choice-panel active panel" id="esrd-presentations" data-choice-group="esrd">
-        <ul>
-          <li>Hyperkalemia</li>
-          <li>Pulmonary edema</li>
-          <li>Severe acidosis</li>
-          <li>Uremic encephalopathy</li>
-          <li>Volume overload</li>
-        </ul>
-      </div>
-      <div class="choice-panel panel" id="esrd-priorities" data-choice-group="esrd">
-        <ul>
-          <li>ECG monitoring</li>
-          <li>Electrolyte stabilization</li>
-          <li>Airway reassessment</li>
-          <li>Respiratory reassessment</li>
-          <li>Dialysis consultation</li>
-          <li>Hemodynamic monitoring</li>
-        </ul>
-      </div>
-      <div class="choice-panel panel" id="esrd-aeiou" data-choice-group="esrd">
-        <ul class="circle-list">
-          <li><div class="circle-num">A</div><span>A – Acidosis</span></li>
-          <li><div class="circle-num">E</div><span>E – Electrolyte abnormalities</span></li>
-          <li><div class="circle-num">I</div><span>I – Intoxications</span></li>
-          <li><div class="circle-num">O</div><span>O – Overload</span></li>
-          <li><div class="circle-num">U</div><span>U – Uremia</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>The need for dialysis is determined by physiology, not by creatinine alone.</p>
-  </div>
-</section>
-
-<section class="rise-block tint">
-  <h2>Hyperkalemia and Cardiac Instability</h2>
-  <h3>Key Concepts</h3>
-  <p>Hyperkalemia is among the most dangerous electrolyte abnormalities encountered in emergency medicine because of its effects on cardiac conduction.</p>
-  <div class="split">
-    <div class="panel">
-      <h3>ECG Findings</h3>
-      <ul>
-        <li>Peaked T waves</li>
-        <li>PR prolongation</li>
-        <li>Wide QRS complexes</li>
-        <li>Bradycardia</li>
-        <li>Ventricular dysrhythmias</li>
-      </ul>
-    </div>
-    <div class="panel green">
-      <h3>Clinical Pearl</h3>
-      <p>Treat the ECG, not just the potassium level.</p>
-    </div>
-  </div>
-  <h3>Emergency Treatment Priorities</h3>
-  <div class="reveal-grid">
-    <div class="reveal-card">
-      <button class="reveal-btn" type="button">Cardiac Membrane Stabilization</button>
-      <div class="reveal-content">
-        <ul>
-          <li>Intravenous calcium</li>
-        </ul>
-      </div>
-    </div>
-    <div class="reveal-card">
-      <button class="reveal-btn" type="button">Intracellular Potassium Shifting</button>
-      <div class="reveal-content">
-        <ul>
-          <li>Insulin and glucose</li>
-          <li>Beta agonists</li>
-          <li>Sodium bicarbonate when indicated</li>
-        </ul>
-      </div>
-    </div>
-    <div class="reveal-card">
-      <button class="reveal-btn" type="button">Potassium Elimination</button>
-      <div class="reveal-content">
-        <ul>
-          <li>Dialysis</li>
-          <li>Potassium-binding therapies</li>
-          <li>Diuresis when appropriate</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Clinical Reassessment</h2>
-  <h3>Importance of Reassessment</h3>
-  <p>Patients undergoing procedural sedation or experiencing renal and metabolic emergencies require continuous reassessment because physiologic deterioration may occur rapidly despite initial stabilization.</p>
-  <h3>Reassessment Priorities</h3>
-  <div class="grid-4">
-    <div class="mini-card"><p>Airway patency</p></div>
-    <div class="mini-card"><p>Oxygenation and ventilation</p></div>
-    <div class="mini-card"><p>Mental status</p></div>
-    <div class="mini-card"><p>Hemodynamics</p></div>
-    <div class="mini-card"><p>Electrolyte abnormalities</p></div>
-    <div class="mini-card"><p>ECG changes</p></div>
-    <div class="mini-card"><p>Response to interventions</p></div>
-  </div>
-  <div class="callout">
-    <h3>Key Principle</h3>
-    <p>Many patients initially appear stable before rapidly deteriorating. Continuous reassessment is essential to successful emergency medicine practice.</p>
-  </div>
-</section>
-
-<section class="rise-block tint">
-  <h2>Key Takeaways</h2>
-  <p>Students should understand:</p>
-  <ul class="circle-list">
-    <li><div class="circle-num">1</div><span>Multimodal pain management</span></li>
-    <li><div class="circle-num">2</div><span>Sedation continuum</span></li>
-    <li><div class="circle-num">3</div><span>Sedation-related airway emergencies</span></li>
-    <li><div class="circle-num">4</div><span>Local anesthetic systemic toxicity (LAST)</span></li>
-    <li><div class="circle-num">5</div><span>Acute kidney injury</span></li>
-    <li><div class="circle-num">6</div><span>Rhabdomyolysis</span></li>
-    <li><div class="circle-num">7</div><span>ESRD emergencies</span></li>
-    <li><div class="circle-num">8</div><span>Hyperkalemia management</span></li>
-    <li><div class="circle-num">9</div><span>Dialysis indications (AEIOU)</span></li>
-    <li><div class="circle-num">10</div><span>Continuous reassessment during metabolic and sedation-related emergencies</span></li>
-  </ul>
-</section>
-
-</div>
-</main>
-</div>
-
-<script>
-document.getElementById('coverBegin').addEventListener('click', () => {
-  document.getElementById('cover').classList.add('hidden');
-});
-
-document.querySelectorAll('.accordion-header').forEach(header => {
-  header.addEventListener('click', () => {
-    header.parentElement.classList.toggle('open');
-  });
-});
-
-document.querySelectorAll('.reveal-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    button.parentElement.classList.toggle('open');
-  });
-});
-
-function changeTab(event) {
-  const btn = event.currentTarget;
-  const group = btn.dataset.group;
-  const targetId = btn.dataset.target;
-  const block = btn.closest('.rise-block') || document;
-  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
-  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
-  btn.classList.add('active');
-  const target = block.querySelector('#' + targetId);
-  if (target) target.classList.add('active');
-}
-
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', changeTab);
-});
-
-document.querySelectorAll('.choice-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    const group = button.dataset.choiceGroup;
-    const targetId = button.dataset.choiceTarget;
-    const block = button.closest('.choice-block');
-    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
-    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    const target = block.querySelector('#' + targetId);
-    if (target) target.classList.add('active');
-  });
-});
-</script>
-</body>
-</html>
+body{overflow:auto;height:auto}.rise-shell{height:auto}.rise-shell__body{overflow:visible;padding-top:1rem}.rise-shell__header{gap:1rem}.rise-shell__meta{white-space:normal}.rise-block{margin-block:4rem}.outline{display:grid;gap:1rem;border:1px solid var(--line)}a{color:#0755a1}.panel{margin-block:1rem}summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:1.5rem}.tab-panel{margin-top:1.5rem}[hidden]{display:none!important}iframe{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:.8rem;margin:3rem 0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;min-width:760px;font-size:1.6rem}th,td{padding:1.5rem;text-align:left;vertical-align:top;border:1px solid var(--line)}thead{background:#eaf4ff}.assessment{margin-top:3rem;border-top:5px solid var(--green);text-align:left}.matching-row{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;border-bottom:1px solid var(--line);padding:2rem 0}select{width:100%;padding:1rem;font:inherit;align-self:start;min-width:0}.row-feedback{grid-column:1/-1;font-size:1.6rem}.row-feedback:empty{display:none}.secondary{background:white;border:1px solid var(--line);border-radius:.6rem;padding:1.2rem;font:inherit;margin:1rem;cursor:pointer}.check{margin-top:2rem}.feedback{font-weight:700;margin-top:1rem}.good{color:#0b6b3a}.bad{color:#973719}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.summary-grid strong{display:block;font-size:3rem;color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #007CFF;outline-offset:4px}.section-divider{text-align:left}@media(max-width:650px){.matching-row,.summary-grid{grid-template-columns:1fr}.rise-shell__title{font-size:1.9rem}.rise-block h1{font-size:3.2rem}}@media print{.cover-screen,.outline,.assessment,.summary-grid{display:none!important}.tab-panel[hidden]{display:block!important}.rise-block{break-inside:auto}body{font-size:12pt}.rise-page{max-width:none;padding:0}iframe{display:none}}
+</style></head><body><div class="rise-shell"><header class="rise-shell__header"><div class="rise-shell__title">Sedation, Pain, and Renal Emergencies</div><div class="rise-shell__meta">Emergency Medicine I · Week 5</div></header><main class="rise-shell__body"><div class="rise-page"><section class="rise-block hero" id="s1"><h2>Sedation, Pain, and Renal Emergencies</h2><p class="">Course: Emergency Medicine I (EM I)</p><h3>Executive Overview and Clinical Rationale</h3><p class="">Pain management, procedural sedation, local/regional anesthesia, and acute renal/metabolic emergencies represent core emergency medicine competencies. Emergency clinicians must routinely manage acute pain, facilitate painful procedures, and stabilize life-threatening metabolic derangements. A master-level emergency physician must balance aggressive analgesia and deep procedural sedation against the risks of respiratory depression and airway collapse, while concurrently managing complex renal failure, rhabdomyolysis, and lethal electrolyte disruptions like hyperkalemia.</p></section><nav class="rise-block outline" aria-label="Sections"><a href="#s10">Section 1: Acute Pain Management in the Emergency Department</a><a href="#s39">Section 2: Local and Regional Anesthesia and LAST</a><a href="#s66">Section 3: Procedural Sedation and Analgesia (PSA) in Adults</a><a href="#s136">Section 4: Pediatric Procedural Sedation and Airway Considerations</a><a href="#s156">Section 5: Acute Kidney Injury (AKI) and Rhabdomyolysis</a><a href="#s184">Section 6: End-Stage Renal Disease (ESRD) and Hyperkalemic Crises</a><a href="#s231">Section 7: Continuous Reassessment &amp; High-Acuity Decision Making</a></nav><section class="rise-block alt" id="s10"><h2>Section 1: Acute Pain Management in the Emergency Department</h2><h3>Pathophysiologic Mechanics of Acute Pain</h3><p class="">Untreated pain is not merely a patient-satisfaction metric; it is a profound physiologic stressor. Severe pain drives massive sympathetic nervous system activation, resulting in elevated circulating catecholamines, tachycardia, hypertension, increased myocardial oxygen consumption, and impaired ventilator mechanics (e.g., splinting secondary to rib fractures).</p><h3>Multimodal Analgesic Framework</h3><div class="tabset"><div class="rise-tabs" role="tablist"><button class="tab-btn active" role="tab" aria-selected="true" id="t17" aria-controls="p17" tabindex="0">Nonopioid Analgesics:</button><button class="tab-btn " role="tab" aria-selected="false" id="t24" aria-controls="p24" tabindex="-1">Opioid Analgesics:</button></div><div class="tab-panel panel" role="tabpanel" id="p17" aria-labelledby="t17" ><ul><li>Acetaminophen: Central cyclooxygenase (COX) inhibition. Highly effective adjunctive antipyretic and analgesic. Caution in severe hepatic dysfunction.</li><li>Nonsteroidal Anti-inflammatory Drugs (NSAIDs): Peripheral COX-1 and COX-2 inhibition. Outstanding for musculoskeletal injury, renal colic, and inflammatory conditions. Relative Contraindications: Active gastrointestinal bleeding, renal insufficiency or acute kidney injury, advanced age, severe heart failure, and concurrent anticoagulation.</li></ul></div><div class="tab-panel panel" role="tabpanel" id="p24" aria-labelledby="t24" hidden><ul><li>Fentanyl: Synthetic opioid agonist. Advantages: Rapid onset (1 to 2 minutes), short duration (30 to 60 minutes), minimal histamine release, making it the ideal agent in hemodynamically unstable patients or those with severe asthma/bronchospasm.</li><li>Morphine: Natural alkaloid opioid agonist. Characteristics: Onset 5 to 10 minutes, duration 3 to 4 hours. Induces peripheral histamine release, which can exacerbate hypotension in hypovolemic patients.</li><li>Hydromorphone: Semi-synthetic opioid agonist. Highly potent (approximately 5 to 7 times more potent than IV morphine). Excellent for severe acute pain refractory to initial therapy.</li></ul></div></div><h3>Key Clinical Pearl</h3><p class="callout">◆ CLINICAL PEARL: Treat pain as an acute physiologic derangement. Reassess pain scores and vital signs within 15 to 30 minutes following intravenous analgesic administration to evaluate efficacy and monitor for subtle respiratory depression.</p></section><section class="rise-block tint" id="s39"><h2>Section 2: Local and Regional Anesthesia and LAST</h2><h3>Infiltration Anesthesia and Regional Nerve Blocks</h3><p class="">Local and regional nerve blocks provide dense, targeted analgesia for lacerations, fracture reductions, dislocation maneuvers, and abscess incision/drainage without subjecting the patient to systemic sedation risks.</p><h3>Local Anesthetic Systemic Toxicity (LAST)</h3><p class="">LAST occurs following inadvertent direct intravascular injection or excessive systemic absorption of local anesthetics (e.g., bupivacaine, ropivacaine, lidocaine). Bupivacaine exhibits high cardiotoxicity due to strong affinity for cardiac sodium channels.</p><iframe src="https://drive.google.com/file/d/1ctRPancHzYMf5l6PSq_6ADozwQukR6iY/preview" loading="lazy" title="Local Anesthetic Systemic Toxicity (LAST)" allowfullscreen></iframe><h3>• Clinical Progression of LAST:</h3><details class="panel"><summary>Early/Neurologic:</summary><p>Circumoral numbness, metallic taste, auditory changes (tinnitus), lightheadedness, agitation, and tongue paresthesias.</p></details><details class="panel"><summary>Excitation/Seizures:</summary><p>Generalized tonic-clonic seizures, severe central nervous system depression, loss of consciousness.</p></details><details class="panel"><summary>Cardiovascular Collapse:</summary><p>Severe conduction delays, wide QRS complexes, refractory ventricular dysrhythmias, severe bradycardia, profound hypotension, and cardiovascular collapse.</p></details><h3>• Emergency Stabilization of LAST:</h3><ul><li>Stop the local anesthetic infusion immediately.</li><li>Secure the airway and administer 100 percent oxygen (hyperventilation reduces cerebral blood flow and acidosis, mitigating toxicity).</li><li>Control seizures with intravenous benzodiazepines (e.g., midazolam). Avoid propofol if hemodynamic instability is present.</li><li>Definitive Antidote: Lipid Emulsion Therapy (Intralipid 20 percent). Administer a 1.5 mL per kilogram IV bolus over 1 minute, followed by a continuous infusion of 0.25 mL per kilogram per minute.</li></ul></section><section class="rise-block alt" id="s66"><h2>Section 3: Procedural Sedation and Analgesia (PSA) in Adults</h2><h3>The Continuum of Sedation</h3><p class="">Sedation is a continuous spectrum. Emergency clinicians must anticipate rapid, unintended progression to deeper levels than initially planned.</p><div class="grid-2"><div class="mini-card"><p class="">• Minimal Sedation (Anxiolysis): Normal response to verbal commands. Airway, ventilation, and cardiovascular functions are completely unaffected.</p></div><div class="mini-card"><p class="">• Moderate Sedation (&quot;Conscious Sedation&quot;): Purposeful response to verbal or tactile stimulation. Spontaneous ventilation and airway patency are maintained without intervention. Cardiovascular function is typically maintained.</p></div><div class="mini-card"><p class="">• Deep Sedation: Purposeful response only following repeated or painful stimulation. Airway protection may be impaired; spontaneous ventilation may be inadequate. Cardiovascular function is usually maintained.</p></div><div class="mini-card"><p class="">• General Anesthesia: Unarousable even with painful stimulation. Airway patency is lost; positive-pressure ventilation is required. Cardiovascular function may be severely impaired.</p></div></div><div class="assessment panel"><h3>The Continuum of Sedation</h3><p class="template-note">Match each description. Choose an answer for every row, then check your matches.</p><div class="matching-row" data-answer="0"><label for="q70-0">Normal response to verbal commands. Airway, ventilation, and cardiovascular functions are completely unaffected.</label><select id="q70-0"><option value="">Choose…</option><option value="3">General Anesthesia</option><option value="2">Deep Sedation</option><option value="1">Moderate Sedation (&quot;Conscious Sedation&quot;)</option><option value="0">Minimal Sedation (Anxiolysis)</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="1"><label for="q70-1">Purposeful response to verbal or tactile stimulation. Spontaneous ventilation and airway patency are maintained without intervention. Cardiovascular function is typically maintained.</label><select id="q70-1"><option value="">Choose…</option><option value="3">General Anesthesia</option><option value="2">Deep Sedation</option><option value="1">Moderate Sedation (&quot;Conscious Sedation&quot;)</option><option value="0">Minimal Sedation (Anxiolysis)</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="2"><label for="q70-2">Purposeful response only following repeated or painful stimulation. Airway protection may be impaired; spontaneous ventilation may be inadequate. Cardiovascular function is usually maintained.</label><select id="q70-2"><option value="">Choose…</option><option value="3">General Anesthesia</option><option value="2">Deep Sedation</option><option value="1">Moderate Sedation (&quot;Conscious Sedation&quot;)</option><option value="0">Minimal Sedation (Anxiolysis)</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="3"><label for="q70-3">Unarousable even with painful stimulation. Airway patency is lost; positive-pressure ventilation is required. Cardiovascular function may be severely impaired.</label><select id="q70-3"><option value="">Choose…</option><option value="3">General Anesthesia</option><option value="2">Deep Sedation</option><option value="1">Moderate Sedation (&quot;Conscious Sedation&quot;)</option><option value="0">Minimal Sedation (Anxiolysis)</option></select><div class="row-feedback" role="status"></div></div><button class="cover-btn check">Check matches</button><button class="secondary retry">Reset activity</button><div class="feedback" role="status"></div></div><h3>Primary Sedation Pharmacology</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Primary Sedation Pharmacology"><table><thead><tr><th scope="col">Agent</th><th scope="col">Mechanism of Action</th><th scope="col">Onset / Duration</th><th scope="col">Primary Advantages</th><th scope="col">Major Adverse Effects &amp; Risks</th></tr></thead><tbody><tr><th scope="row">Propofol</th><td>GABA-A receptor agonist</td><td>Onset: 30 to 60 seconds Duration: 5 to 10 minutes</td><td>Ultra-rapid onset and recovery; potent bronchodilator</td><td>Severe hypotension (vasodilation and myocardial depression); respiratory depression/apnea</td></tr><tr><th scope="row">Etomidate</th><td>GABA-A receptor agonist</td><td>Onset: 30 to 60 seconds Duration: 5 to 15 minutes</td><td>Hemodynamically neutral; minimal histamine release</td><td>Myoclonus; transient adrenal suppression; respiratory depression at higher doses</td></tr><tr><th scope="row">Ketamine</th><td>NMDA receptor antagonist</td><td>Onset: 30 to 60 seconds Duration: 10 to 20 minutes</td><td>Preserves airway reflexes and respiratory drive; bronchodilator; increases blood pressure and heart rate</td><td>Emergence reactions/hallucinations; laryngospasm; hypersalivation</td></tr><tr><th scope="row">Ketofol</th><td>1:1 mixture of Ketamine &amp; Propofol</td><td>Onset: 30 to 60 seconds Duration: 10 to 15 minutes</td><td>Combined benefits; ketamine offsets propofol hypotension</td><td>Respiratory depression; emergence agitation</td></tr></tbody></table></div><h3>Airway Monitoring and Capnography</h3><p class="">Continuous waveform capnography (ETCO2) is mandatory during procedural sedation. ETCO2 detects hypoventilation, airway obstruction, and apnea minutes before pulse oximetry (SpO2) drops, especially when supplemental oxygen is administered.</p><div class="grid-2"><div class="mini-card"><p class="">• Rising ETCO2 / Flattening Waveform: Indicates hypoventilation or upper airway obstruction.</p></div><div class="mini-card"><p class="">• Loss of Waveform: Indicates total airway obstruction or apnea requiring immediate verbal prompting, airway repositioning (head-tilt/chin-lift or jaw-thrust), or bag-valve-mask ventilation.</p></div></div><iframe src="https://drive.google.com/file/d/1gE2vFTF0F7Y8mE1tzjhCsNGHx0AyN1qv/preview" loading="lazy" title="Airway Monitoring and Capnography" allowfullscreen></iframe></section><section class="rise-block tint" id="s136"><h2>Section 4: Pediatric Procedural Sedation and Airway Considerations</h2><h3>Unique Anatomical &amp; Physiological Vulnerabilities in Children</h3><div class="grid-3"><div class="mini-card"><p class="">1. High Metabolic Rate &amp; Oxygen Consumption: Pediatric patients consume oxygen at twice the rate of adults (6 to 8 mL per kilogram per minute versus 3 to 4 mL per kilogram per minute). Uncorrected hypoventilation leads to precipitate, steep desaturation.</p></div><div class="mini-card"><p class="">2. Airway Anatomy: Larger occiput (causes passive neck flexion when supine), larger tongue relative to oral cavity, floppier omega-shaped epiglottis, higher larynx (C3-C4 level), and narrower subglottic airway space.</p></div><div class="mini-card"><p class="">3. Vagal Tone Predominance: Hypoxia or airway stimulation during sedation frequently triggers profound bradycardia rather than tachycardia.</p></div></div><h3>Pediatric Sedation Protocols</h3><ul><li>Weight-Based Dosing: All pediatric dosing must be strictly calculated on a milligram-per-kilogram basis using length-based resuscitation tapes (e.g., Broselow tape) or actual weight.</li><li>Laryngospasm Management: Ketamine and procedural airway manipulation in children carry a risk of laryngospasm.</li></ul><p class="callout">• Management: Administer 100 percent oxygen, apply Larson&#x27;s point pressure (jaw-thrust at the laryngospasm notch behind the lobule of the pinna), provide positive-pressure bag-valve-mask ventilation, and if refractory, administer succinylcholine (1 to 2 mg per kilogram IV or 3 to 4 mg per kilogram IM) plus atropine (to prevent bradycardia).</p></section><section class="rise-block alt" id="s156"><h2>Section 5: Acute Kidney Injury (AKI) and Rhabdomyolysis</h2><h3>Prerenal, Intrinsic, and Postrenal AKI Framework</h3><details class="panel"><summary>Prerenal AKI (50 to 60 percent of cases):</summary><p>Secondary to renal hypoperfusion (hypovolemia, sepsis, hemorrhage, cardiogenic shock). Laboratory findings: Blood urea nitrogen to creatinine ratio greater than 20 to 1, fractional excretion of sodium (FENa) less than 1 percent, urine sodium less than 20 milliequivalents per liter.</p></details><details class="panel"><summary>Intrinsic AKI:</summary><p>Direct parenchymal damage (Acute Tubular Necrosis [ATN], Glomerulonephritis, Acute Interstitial Nephritis). ATN is commonly caused by prolonged prerenal ischemia, contrast media, aminoglycosides, or rhabdomyolysis myoglobinuria. Laboratory findings: Blood urea nitrogen to creatinine ratio 10 to 1 to 15 to 1, FENa greater than 2 percent, muddy brown granular casts in urine sediment.</p></details><details class="panel"><summary>Postrenal AKI:</summary><p>Acute urinary tract obstruction (Prostatic hypertrophy, nephrolithiasis, pelvic mass, neurogenic bladder). Characterized by bilateral hydronephrosis on bedside point-of-care ultrasound (POCUS).</p></details><div class="assessment panel"><h3>Prerenal, Intrinsic, and Postrenal AKI Framework</h3><p class="template-note">Match each description. Choose an answer for every row, then check your matches.</p><div class="matching-row" data-answer="0"><label for="q158-0">Secondary to renal hypoperfusion (hypovolemia, sepsis, hemorrhage, cardiogenic shock). Laboratory findings: Blood urea nitrogen to creatinine ratio greater than 20 to 1, fractional excretion of sodium (FENa) less than 1 percent, urine sodium less than 20 milliequivalents per liter.</label><select id="q158-0"><option value="">Choose…</option><option value="2">Postrenal AKI</option><option value="1">Intrinsic AKI</option><option value="0">Prerenal AKI (50 to 60 percent of cases)</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="1"><label for="q158-1">Direct parenchymal damage (Acute Tubular Necrosis [ATN], Glomerulonephritis, Acute Interstitial Nephritis). ATN is commonly caused by prolonged prerenal ischemia, contrast media, aminoglycosides, or rhabdomyolysis myoglobinuria. Laboratory findings: Blood urea nitrogen to creatinine ratio 10 to 1 to 15 to 1, FENa greater than 2 percent, muddy brown granular casts in urine sediment.</label><select id="q158-1"><option value="">Choose…</option><option value="2">Postrenal AKI</option><option value="1">Intrinsic AKI</option><option value="0">Prerenal AKI (50 to 60 percent of cases)</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="2"><label for="q158-2">Acute urinary tract obstruction (Prostatic hypertrophy, nephrolithiasis, pelvic mass, neurogenic bladder). Characterized by bilateral hydronephrosis on bedside point-of-care ultrasound (POCUS).</label><select id="q158-2"><option value="">Choose…</option><option value="2">Postrenal AKI</option><option value="1">Intrinsic AKI</option><option value="0">Prerenal AKI (50 to 60 percent of cases)</option></select><div class="row-feedback" role="status"></div></div><button class="cover-btn check">Check matches</button><button class="secondary retry">Reset activity</button><div class="feedback" role="status"></div></div><h3>Pathophysiology and Emergency Stabilization of Rhabdomyolysis</h3><p class="">Skeletal muscle disruption causes intracellular content leakage (myoglobin, potassium, phosphate, creatine kinase) into systemic circulation. Myoglobin induces ATN via direct tubular toxicity, intratubular cast formation, and intrarenal vasoconstriction.</p><div class="grid-2"><div class="mini-card"><p class="">• Classic Triad: Muscle pain, muscle weakness, and dark red/brown &quot;tea-colored&quot; urine. Note that orthotolidine dipstick testing will read positive for &quot;blood/hemoglobin&quot; while microscopic urinalysis reveals zero red blood cells.</p></div><div class="mini-card"><p class="">• Diagnostic Confirmation: Serum Creatine Kinase (CK) greater than 5 times the upper limit of normal (typically greater than 1,000 international units per liter; severe cases exceed 10,000 to 100,000 international units per liter).</p></div></div><h3>• Management Protocols:</h3><ul><li>Aggressive intravenous hydration with isotonic crystalloids (0.9 percent Normal Saline or Balanced Salt Solutions) targeted to a urine output of 200 to 300 mL per hour.</li><li>Continuous cardiac monitoring to detect hyperkalemic dysrhythmias.</li><li>Frequent serial electrolyte monitoring (potassium, calcium, phosphate).</li></ul></section><section class="rise-block tint" id="s184"><h2>Section 6: End-Stage Renal Disease (ESRD) and Hyperkalemic Crises</h2><h3>Pathophysiology of ESRD Emergencies</h3><p class="">ESRD patients who miss hemodialysis accumulate excess volume, hydrogen ions, urea, and intracellular electrolytes. These patients present with severe metabolic acidosis, uremic encephalopathy, pulmonary edema, and lethal hyperkalemic conduction abnormalities.</p><h3>Emergent Dialysis Indications — The &quot;AEIOU&quot; Mnemonic</h3><details class="panel"><summary>4. A – Acidosis:</summary><p>Severe metabolic acidosis (pH less than 7.10) refractory to medical management.</p></details><details class="panel"><summary>5. E – Electrolytes:</summary><p>Refractory hyperkalemia (Potassium greater than 6.5 milliequivalents per liter or rapidly rising) with ECG changes despite maximal medical therapy.</p></details><details class="panel"><summary>6. I – Intoxications:</summary><p>Toxic ingestions responsive to dialysis (SLIME: Salicylates, Lithium, Isopropanol, Methanol, Ethylene glycol).</p></details><details class="panel"><summary>7. O – Overload:</summary><p>Refractory volume overload / pulmonary edema nonresponsive to diuretics.</p></details><details class="panel"><summary>8. U – Uremia:</summary><p>Uremic pericarditis, uremic encephalopathy, or uremic bleeding.</p></details><h3>Hyperkalemia: Cardiac Membrane Effects and ECG Evolution</h3><p class="">Hyperkalemia alters the resting membrane potential of cardiac myocytes, causing partial depolarization, inactivation of fast sodium channels, and slowed cardiac conduction.</p><div class="grid-2"><div class="mini-card"><p class="">• 5.5 to 6.5 milliequivalents per liter: Symmetric, narrow-based, Peaked T waves (best seen in leads V2 to V4).</p></div><div class="mini-card"><p class="">• 6.5 to 7.0 milliequivalents per liter: PR prolongation, flattening or loss of P waves, ST depression.</p></div><div class="mini-card"><p class="">• 7.0 to 8.0 milliequivalents per liter: Widening of QRS complex, sinoventricular conduction.</p></div><div class="mini-card"><p class="">• Greater than 8.0 milliequivalents per liter: Sine-wave pattern, ventricular fibrillation, pulseless electrical activity (PEA), asystole.</p></div></div><p class="callout">CLINICAL WARNING: ECG progression is unpredictable. Patients may rapidly jump from peaked T waves directly into a sine-wave pattern or ventricular fibrillation without intermediate steps!</p><h3>Comprehensive Hyperkalemia Management Protocol</h3><div class="card-sequence"><div class="sequence-card"><h3>9. CARDIAC MEMBRANE STABILIZATION (Immediate Protection - Does NOT lower potassium)</h3><ul><li>Indication: ECG changes (peaked T waves, QRS widening) OR potassium greater than 6.5 milliequivalents per liter.</li><li>Calcium Gluconate (10 percent): 10 to 20 mL (1 to 2 grams) IV over 2 to 5 minutes.</li><li>Calcium Chloride (10 percent): 5 to 10 mL (500 to 1,000 mg) IV via central line preferred (3 times more potent than gluconate; highly sclerotic to peripheral veins).</li><li>Onset: 1 to 3 minutes. Duration: 30 to 60 minutes. Repeat if ECG remains abnormal.</li></ul></div><div class="sequence-card"><h3>10. INTRACELLULAR POTASSIUM SHIFTING (Rapid Temporary Translocation)</h3><ul><li>Regular Insulin plus Dextrose: 10 units Regular Insulin IV push plus 50 mL D50W (25 grams dextrose) to prevent hypoglycemia. Onset: 15 to 30 minutes. Shifts potassium into cells.</li><li>Nebulized Albuterol: 10 to 20 mg high-dose nebulized over 15 minutes. Onset: 30 minutes. Beta-2 agonist driving sodium-potassium ATPase pump.</li><li>Sodium Bicarbonate: 50 milliequivalents (1 ampule) IV over 5 minutes. Indication: Primarily useful if severe coexisting metabolic acidosis (pH less than 7.10).</li></ul></div><div class="sequence-card"><h3>11. POTASSIUM ELIMINATION (Removal from Body)</h3><ul><li>Emergent Hemodialysis: Definitive and most rapid removal method in ESRD or severe AKI.</li><li>Loop Diuretics (Furosemide): 40 to 80 mg IV (Effective ONLY if functional renal output).</li><li>Gastrointestinal Potassium Binders: Sodium Zirconium Cyclosilicate (SZC) 10 grams orally or Patiromer 8.4 grams orally. (Avoid Sodium Polystyrene Sulfonate / Kayexalate in acute shock due to risk of intestinal necrosis).</li></ul></div></div></section><section class="rise-block section-divider" id="s231"><h2>Section 7: Continuous Reassessment &amp; High-Acuity Decision Making</h2><h3>Reassessment Framework</h3><p class="">In both procedural sedation and metabolic resuscitation, stabilization is a dynamic process.</p><div class="grid-2"><div class="mini-card"><p class="">• Sedation Reassessment: Measure pulse oximetry continuously, evaluate capnography waveforms breathby-breath, check blood pressure every 3 to 5 minutes, and continuously assess airway responsiveness.</p></div><div class="mini-card"><p class="">• Hyperkalemia / ESRD Reassessment: Repeat ECGs immediately following intravenous calcium administration to verify membrane stabilization. Repeat serum potassium and venous blood gas measurements 30 to 60 minutes after initiating shifting therapies. If the patient develops worsening bradycardia, hypotension, or QRS widening, re-administer intravenous calcium immediately and mobilize emergent hemodialysis.</p></div></div><div class="assessment panel"><h3>Reassessment Framework</h3><p class="template-note">Match each description. Choose an answer for every row, then check your matches.</p><div class="matching-row" data-answer="0"><label for="q234-0">Measure pulse oximetry continuously, evaluate capnography waveforms breathby-breath, check blood pressure every 3 to 5 minutes, and continuously assess airway responsiveness.</label><select id="q234-0"><option value="">Choose…</option><option value="1">Hyperkalemia / ESRD Reassessment</option><option value="0">Sedation Reassessment</option></select><div class="row-feedback" role="status"></div></div><div class="matching-row" data-answer="1"><label for="q234-1">Repeat ECGs immediately following intravenous calcium administration to verify membrane stabilization. Repeat serum potassium and venous blood gas measurements 30 to 60 minutes after initiating shifting therapies. If the patient develops worsening bradycardia, hypotension, or QRS widening, re-administer intravenous calcium immediately and mobilize emergent hemodialysis.</label><select id="q234-1"><option value="">Choose…</option><option value="1">Hyperkalemia / ESRD Reassessment</option><option value="0">Sedation Reassessment</option></select><div class="row-feedback" role="status"></div></div><button class="cover-btn check">Check matches</button><button class="secondary retry">Reset activity</button><div class="feedback" role="status"></div></div></section><div class="rise-block summary-grid"><div class="mini-card">Checked activities <strong id="attemptedScore">0 / 3</strong></div><div class="mini-card">Correct activities <strong id="correctScore">0 / 3</strong></div></div></div></main></div><script>
+document.querySelectorAll('.tabset').forEach(set=>{const tabs=[...set.querySelectorAll('[role=tab]')];function activate(t){tabs.forEach(x=>{const on=x===t;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach((t,i)=>{t.onclick=()=>activate(t);t.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();activate(tabs[n]);tabs[n].focus();}};});});
+const activities=[...document.querySelectorAll('.assessment')];function summary(){document.getElementById('attemptedScore').textContent=activities.filter(a=>a.dataset.checked==='yes').length+' / '+activities.length;document.getElementById('correctScore').textContent=activities.filter(a=>a.dataset.correct==='yes').length+' / '+activities.length;}
+activities.forEach(a=>{const rows=[...a.querySelectorAll('.matching-row')],feedback=a.querySelector('.feedback');function clear(){delete a.dataset.checked;delete a.dataset.correct;feedback.textContent='';rows.forEach(r=>{r.querySelector('.row-feedback').textContent='';r.querySelector('select').removeAttribute('aria-invalid');});summary();}a.querySelector('.check').onclick=()=>{if(rows.some(r=>!r.querySelector('select').value)){feedback.textContent='Complete every match before checking.';rows.find(r=>!r.querySelector('select').value).querySelector('select').focus();return;}let count=0;rows.forEach(r=>{const s=r.querySelector('select'),ok=s.value===r.dataset.answer;count+=ok;const f=r.querySelector('.row-feedback');f.className='row-feedback '+(ok?'good':'bad');f.textContent=ok?'Correct.':'Review this match and try again.';s.setAttribute('aria-invalid',!ok);});a.dataset.checked='yes';a.dataset.correct=count===rows.length?'yes':'no';feedback.textContent=count+' / '+rows.length+' correct.';summary();};a.querySelector('.retry').onclick=()=>{rows.forEach(r=>r.querySelector('select').value='');clear();};a.querySelectorAll('select').forEach(s=>s.onchange=clear);});
+</script></body></html>
